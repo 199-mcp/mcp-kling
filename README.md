@@ -7,6 +7,10 @@
 
 Transform Claude into a professional AI content studio with complete access to Kling's entire suite of creative tools. Generate videos, create images, add lip-sync, apply effects, and even try on virtual clothing - all through simple conversations with Claude. This isn't just another integration; it's the COMPLETE Kling experience!
 
+<a href="https://glama.ai/mcp/servers/@199-mcp/mcp-kling">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@199-mcp/mcp-kling/badge" alt="Kling MCP server" />
+</a>
+
 ## 🌟 Why This is HUGE
 
 - **100% COMPLETE**: The ONLY MCP server implementing ALL Kling AI features
