@@ -20,10 +20,23 @@ export interface CameraControl {
   config?: CameraControlConfig;
 }
 
+export type KlingVideoModel =
+  | 'kling-v1'
+  | 'kling-v1.5'
+  | 'kling-v1.6'
+  | 'kling-v1-5'
+  | 'kling-v1-6'
+  | 'kling-v2-master'
+  | 'kling-v2-1'
+  | 'kling-v2-1-master'
+  | 'kling-v2-5-turbo'
+  | 'kling-v2-6'
+  | 'kling-v3';
+
 export interface VideoGenerationRequest {
   prompt: string;
   negative_prompt?: string;
-  model_name?: 'kling-v1' | 'kling-v1.5' | 'kling-v1.6' | 'kling-v2-master';
+  model_name?: KlingVideoModel;
   aspect_ratio?: '16:9' | '9:16' | '1:1';
   duration?: '5' | '10';
   mode?: 'standard' | 'professional';
@@ -56,7 +69,7 @@ export interface TaskStatus {
 export interface VideoExtensionRequest {
   task_id: string;
   prompt: string;
-  model_name?: 'kling-v1' | 'kling-v1.5' | 'kling-v1.6' | 'kling-v2-master';
+  model_name?: KlingVideoModel;
   duration?: '5';
   mode?: 'standard' | 'professional';
 }
@@ -67,20 +80,20 @@ export interface LipsyncRequest {
   tts_text?: string;
   tts_voice?: string;
   tts_speed?: number;
-  model_name?: 'kling-v1' | 'kling-v1.5' | 'kling-v1.6' | 'kling-v2-master';
+  model_name?: KlingVideoModel;
 }
 
 export interface VideoEffectsRequest {
   image_urls: string[];
   effect_scene: 'hug' | 'kiss' | 'heart_gesture' | 'squish' | 'expansion' | 'fuzzyfuzzy' | 'bloombloom' | 'dizzydizzy';
   duration?: '5' | '10';
-  model_name?: 'kling-v1' | 'kling-v1.5' | 'kling-v1.6' | 'kling-v2-master';
+  model_name?: KlingVideoModel;
 }
 
 export interface ImageGenerationRequest {
   prompt: string;
   negative_prompt?: string;
-  model_name?: 'kling-v1' | 'kling-v1.5' | 'kling-v1.6' | 'kling-v2-master';
+  model_name?: KlingVideoModel;
   aspect_ratio?: '16:9' | '9:16' | '1:1' | '4:3' | '3:4' | '2:3' | '3:2';
   num_images?: number;
   ref_image_url?: string;
