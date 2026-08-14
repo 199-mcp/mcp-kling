@@ -12,7 +12,7 @@ Transform Claude into a professional AI content studio with complete access to K
 - **100% COMPLETE**: The ONLY MCP server implementing ALL Kling AI features
 - **13+ Tools**: Full access to video, image, effects, lip-sync, and more
 - **Auto-Download**: Automatically saves all generated content locally
-- **Multiple Models**: Access Kling v1.0, v1.5, v1.6, and KOLORS for images
+- **Multiple Models**: Access Kling v1–v3 (including 2.5 Turbo, 2.6, and 3.0) and KOLORS for images
 - **Professional Studio**: Create complete productions with effects and audio
 - **Account Management**: Monitor balance and resource usage
 - **Perfect for**: Content creators, filmmakers, marketers, developers, and AI enthusiasts
@@ -59,7 +59,7 @@ That's it! Restart Claude Desktop and you're ready to generate amazing videos! �
 
 #### 1. `generate_video`
 Create stunning videos from text descriptions.
-- **Models**: v1.0, v1.5, v1.6
+- **Models**: v1, v1.5/v1.6, v2-master, v2.1, v2.5 Turbo, v2.6, v3
 - **Duration**: 5 or 10 seconds
 - **Aspect Ratios**: 16:9, 9:16, 1:1
 - **Modes**: Standard or Professional
@@ -279,7 +279,7 @@ Never lose your creations - everything is saved locally with descriptive filenam
 ### Video Generation Options
 ```javascript
 {
-  model: "kling-v2-master",   // v1, v1.5, v1.6, or v2-master
+  model: "kling-v2-master",   // kling-v1 … kling-v2-6, kling-v3
   duration: 10,               // 5 or 10 seconds
   aspect_ratio: "16:9",       // 16:9, 9:16, 1:1
   mode: "professional",       // standard or professional
