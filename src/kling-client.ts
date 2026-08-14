@@ -20,17 +20,35 @@ export interface CameraControl {
   config?: CameraControlConfig;
 }
 
-export type KlingVideoModel =
+// Official Open Platform model_name values from
+// https://app.klingai.com/global/dev/document-api/api/video/text-to-video
+// https://app.klingai.com/global/dev/document-api/api/video/image-to-video
+// https://app.klingai.com/global/dev/document-api/api/image/image-generation
+// Dotted kling-v1.5 / kling-v1.6 are legacy aliases already accepted by this server.
+export type KlingTextToVideoModel =
   | 'kling-v1'
-  | 'kling-v1.5'
-  | 'kling-v1.6'
-  | 'kling-v1-5'
   | 'kling-v1-6'
   | 'kling-v2-master'
-  | 'kling-v2-1'
   | 'kling-v2-1-master'
   | 'kling-v2-5-turbo'
   | 'kling-v2-6'
+  | 'kling-v3'
+  | 'kling-v1.5'
+  | 'kling-v1.6';
+
+export type KlingImageToVideoModel =
+  | KlingTextToVideoModel
+  | 'kling-v1-5'
+  | 'kling-v2-1';
+
+export type KlingVideoModel = KlingImageToVideoModel;
+
+export type KlingImageModel =
+  | 'kling-v1'
+  | 'kling-v1-5'
+  | 'kling-v2'
+  | 'kling-v2-new'
+  | 'kling-v2-1'
   | 'kling-v3';
 
 export interface VideoGenerationRequest {
@@ -93,7 +111,7 @@ export interface VideoEffectsRequest {
 export interface ImageGenerationRequest {
   prompt: string;
   negative_prompt?: string;
-  model_name?: KlingVideoModel;
+  model_name?: KlingImageModel;
   aspect_ratio?: '16:9' | '9:16' | '1:1' | '4:3' | '3:4' | '2:3' | '3:2';
   num_images?: number;
   ref_image_url?: string;
@@ -402,7 +420,7 @@ export default class KlingClient {
     };
     
     // Always add model_name
-    body.model_name = request.model_name || 'kling-v2-master';
+    body.model_name = request.model_name || 'kling-v2-1';
 
     try {
       const response = await this.axiosInstance.post(path, body);

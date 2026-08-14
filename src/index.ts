@@ -6,7 +6,7 @@ import {
   ListToolsRequestSchema,
   Tool,
 } from '@modelcontextprotocol/sdk/types.js';
-import KlingClient, { VideoGenerationRequest, VideoExtensionRequest, LipsyncRequest, VideoEffectsRequest, ImageGenerationRequest, VirtualTryOnRequest, TaskListParams, KlingVideoModel } from './kling-client.js';
+import KlingClient, { VideoGenerationRequest, VideoExtensionRequest, LipsyncRequest, VideoEffectsRequest, ImageGenerationRequest, VirtualTryOnRequest, TaskListParams, KlingVideoModel, KlingImageModel } from './kling-client.js';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -79,7 +79,7 @@ const TOOLS: Tool[] = [
         },
         model_name: {
           type: 'string',
-          enum: ['kling-v1', 'kling-v1.5', 'kling-v1.6', 'kling-v1-5', 'kling-v1-6', 'kling-v2-master', 'kling-v2-1', 'kling-v2-1-master', 'kling-v2-5-turbo', 'kling-v2-6', 'kling-v3'],
+          enum: ['kling-v1', 'kling-v1-6', 'kling-v2-master', 'kling-v2-1-master', 'kling-v2-5-turbo', 'kling-v2-6', 'kling-v3', 'kling-v1.5', 'kling-v1.6'],
           description: 'Model version to use (default: kling-v2-master)',
         },
         aspect_ratio: {
@@ -184,7 +184,7 @@ const TOOLS: Tool[] = [
         },
         model_name: {
           type: 'string',
-          enum: ['kling-v1', 'kling-v1.5', 'kling-v1.6', 'kling-v1-5', 'kling-v1-6', 'kling-v2-master', 'kling-v2-1', 'kling-v2-1-master', 'kling-v2-5-turbo', 'kling-v2-6', 'kling-v3'],
+          enum: ['kling-v1', 'kling-v1-5', 'kling-v1-6', 'kling-v2-master', 'kling-v2-1', 'kling-v2-1-master', 'kling-v2-5-turbo', 'kling-v2-6', 'kling-v3', 'kling-v1.5', 'kling-v1.6'],
           description: 'Model version to use (default: kling-v2-master)',
         },
         duration: {
@@ -237,7 +237,7 @@ const TOOLS: Tool[] = [
         },
         model_name: {
           type: 'string',
-          enum: ['kling-v1', 'kling-v1.5', 'kling-v1.6', 'kling-v1-5', 'kling-v1-6', 'kling-v2-master', 'kling-v2-1', 'kling-v2-1-master', 'kling-v2-5-turbo', 'kling-v2-6', 'kling-v3'],
+          enum: ['kling-v1', 'kling-v1-5', 'kling-v1-6', 'kling-v2-master', 'kling-v2-1', 'kling-v2-1-master', 'kling-v2-5-turbo', 'kling-v2-6', 'kling-v3', 'kling-v1.5', 'kling-v1.6'],
           description: 'Model version to use for extension (default: kling-v2-master)',
         },
         duration: {
@@ -285,7 +285,7 @@ const TOOLS: Tool[] = [
         },
         model_name: {
           type: 'string',
-          enum: ['kling-v1', 'kling-v1.5', 'kling-v1.6', 'kling-v1-5', 'kling-v1-6', 'kling-v2-master', 'kling-v2-1', 'kling-v2-1-master', 'kling-v2-5-turbo', 'kling-v2-6', 'kling-v3'],
+          enum: ['kling-v1', 'kling-v1-5', 'kling-v1-6', 'kling-v2-master', 'kling-v2-1', 'kling-v2-1-master', 'kling-v2-5-turbo', 'kling-v2-6', 'kling-v3', 'kling-v1.5', 'kling-v1.6'],
           description: 'Model version to use (default: kling-v2-master)',
         },
       },
@@ -317,7 +317,7 @@ const TOOLS: Tool[] = [
         },
         model_name: {
           type: 'string',
-          enum: ['kling-v1', 'kling-v1.5', 'kling-v1.6', 'kling-v1-5', 'kling-v1-6', 'kling-v2-master', 'kling-v2-1', 'kling-v2-1-master', 'kling-v2-5-turbo', 'kling-v2-6', 'kling-v3'],
+          enum: ['kling-v1', 'kling-v1-5', 'kling-v1-6', 'kling-v2-master', 'kling-v2-1', 'kling-v2-1-master', 'kling-v2-5-turbo', 'kling-v2-6', 'kling-v3', 'kling-v1.5', 'kling-v1.6'],
           description: 'Model version to use (default: kling-v2-master)',
         },
       },
@@ -326,7 +326,7 @@ const TOOLS: Tool[] = [
   },
   {
     name: 'generate_image',
-    description: 'Generate images from text prompts using Kling AI. Create high-quality images with multiple aspect ratios and optional character reference support. Supports models v1, v1.5, and v2 with customizable parameters for creative control.',
+    description: 'Generate images from text prompts using Kling AI. Create high-quality images with multiple aspect ratios and optional character reference support. Official image model_name values: kling-v1, kling-v1-5, kling-v2, kling-v2-new, kling-v2-1, kling-v3.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -340,8 +340,8 @@ const TOOLS: Tool[] = [
         },
         model_name: {
           type: 'string',
-          enum: ['kling-v1', 'kling-v1.5', 'kling-v1.6', 'kling-v1-5', 'kling-v1-6', 'kling-v2-master', 'kling-v2-1', 'kling-v2-1-master', 'kling-v2-5-turbo', 'kling-v2-6', 'kling-v3'],
-          description: 'Model version to use (default: kling-v2-master)',
+          enum: ['kling-v1', 'kling-v1-5', 'kling-v2', 'kling-v2-new', 'kling-v2-1', 'kling-v3'],
+          description: 'Image model_name from the official Image Generation API (default: kling-v2-1)',
         },
         aspect_ratio: {
           type: 'string',
@@ -627,7 +627,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         const imageRequest: ImageGenerationRequest = {
           prompt: args.prompt as string,
           negative_prompt: args.negative_prompt as string | undefined,
-          model_name: (args.model_name as KlingVideoModel | undefined) || 'kling-v2-master',
+          model_name: (args.model_name as KlingImageModel | undefined) || 'kling-v2-1',
           aspect_ratio: (args.aspect_ratio as '16:9' | '9:16' | '1:1' | '4:3' | '3:4' | '2:3' | '3:2') || '1:1',
           num_images: (args.num_images as number) || 1,
           ref_image_url: args.ref_image_url as string | undefined,
